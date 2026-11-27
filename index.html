@@ -1,16 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>L'Oréal | Smart Routine &amp; Product Advisor</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap"
+      href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap)"
       rel="stylesheet"
     />
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+      href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css)"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -23,20 +23,23 @@
         <h1 class="site-title">Smart Routine &amp; Product Advisor</h1>
       </header>
 
-      <!-- Category Filter -->
+      <!-- Category Filter + Search -->
       <div class="search-section">
         <select id="categoryFilter">
-          <option value="" disabled selected>Choose a Category</option>
+          <option value="">All Categories</option>
           <option value="cleanser">Cleansers</option>
-          <option value="moisturizer">Moisturizers & Treatments</option>
-          <option value="haircare">Haircare</option>
-          <option value="makeup">Makeup</option>
+          <option value="fragrance">Fragrance</option>
           <option value="hair color">Hair Color</option>
           <option value="hair styling">Hair Styling</option>
+          <option value="haircare">Haircare</option>
+          <option value="makeup">Makeup</option>
           <option value="men's grooming">Men's Grooming</option>
+          <option value="moisturizer">Moisturizers &amp; Treatments</option>
+          <option value="skincare">Skincare</option>
           <option value="suncare">Suncare</option>
-          <option value="fragrance">Fragrance</option>
         </select>
+        <input type="search" id="searchFilter" placeholder="Search products…" />
+        <button type="button" id="dirToggle">RTL</button>
       </div>
 
       <!-- Products Grid -->
@@ -45,7 +48,8 @@
       <!-- Selected Products -->
       <div class="selected-products">
         <h2>Selected Products</h2>
-        <div id="selectedProductsList"></div>
+        <ul id="selectedList"></ul>
+        <button id="clearAll" hidden>Clear All</button>
         <button id="generateRoutine" class="generate-btn">
           <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Routine
         </button>
@@ -57,10 +61,10 @@
         <div id="chatWindow" class="chat-window"></div>
 
         <form id="chatForm" class="chat-form">
-          <label for="userInput" class="visually-hidden">Message</label>
+          <label for="chatInput" class="visually-hidden">Message</label>
           <input
-            id="userInput"
-            name="userInput"
+            id="chatInput"
+            name="chatInput"
             type="text"
             placeholder="Ask me about products or routines…"
             autocomplete="off"
@@ -77,12 +81,19 @@
       <footer class="site-footer">
         <p>&copy; 2025 L'Oréal. All rights reserved.</p>
         <nav>
-          <!-- These URLs are placeholders -->
           <a href="#">Privacy Policy</a>
           <a href="#">Terms of Use</a>
           <a href="#">Contact</a>
         </nav>
       </footer>
+    </div>
+
+    <div id="descriptionModal" hidden>
+      <div class="modal-box">
+        <h2 id="modalTitle"></h2>
+        <p id="modalBody"></p>
+        <button type="button" id="modalClose">Close</button>
+      </div>
     </div>
 
     <script src="script.js"></script>
